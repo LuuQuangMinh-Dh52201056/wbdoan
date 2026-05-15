@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung Tâm Lái Xe An Toàn</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: #061b2d;
+      color: #e5edf7;
+      padding: 10px 0;
+      font-size: 15px;
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .navbar {
+      min-height: 84px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f172a;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.25);
+    }
+
+    .logo-text h2 {
+      font-size: 28px;
+      line-height: 1.1;
+      color: #0f172a;
+    }
+
+    .logo-text span {
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu a,
+    .menu button {
+      color: #334155;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .menu a:hover,
+    .menu button:hover {
+      color: #0284c7;
+    }
+
+    .btn-menu {
+      background: #0f766e !important;
+      color: white !important;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-menu:hover {
+      background: #115e59 !important;
+      color: white !important;
+    }
+
+    .btn-logout {
+      background: #dc2626 !important;
+      color: white !important;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-logout:hover {
+      background: #b91c1c !important;
+      color: white !important;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.24), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.32), transparent 34%),
+        linear-gradient(135deg, #061b2d 0%, #06243d 52%, #083b5c 100%);
+      color: white;
+      padding: 90px 0;
+      overflow: hidden;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 17px;
+      margin-bottom: 20px;
+      color: #dbeafe;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 70px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+      letter-spacing: -0.8px;
+    }
+
+    .hero p {
+      font-size: 21px;
+      color: #dbeafe;
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-note {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .hero-note h3 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .hero-note ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 18px;
+      color: #dbeafe;
+    }
+
+    .auth-card {
+      background: white;
+      color: #0f172a;
+      padding: 34px;
+      border-radius: 34px;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.28);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      padding: 7px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      gap: 7px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 14px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 17px;
+      color: #475569;
+    }
+
+    .tab-btn.active {
+      background: #06243d;
+      color: white;
+      box-shadow: 0 10px 24px rgba(6, 36, 61, 0.18);
+    }
+
+    .form {
+      display: none;
+    }
+
+    .form.active {
+      display: block;
+    }
+
+    .form-title {
+      margin-bottom: 20px;
+    }
+
+    .form-title h2 {
+      font-size: 33px;
+      color: #06243d;
+      margin-bottom: 6px;
+    }
+
+    .form-title p {
+      color: #64748b;
+      font-size: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 15px;
+      font-size: 17px;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #0284c7;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .small-note {
+      display: block;
+      margin-top: 5px;
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .success { color: #16a34a; }
+    .error { color: #dc2626; }
+    .warning { color: #d97706; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      padding: 14px 24px;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: white;
+      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.24);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-light {
+      background: white;
+      color: #06243d;
+    }
+
+    .btn-dark {
+      background: #06243d;
+      color: white;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #06243d;
+      border: 1px solid #dbe3ef;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 42px;
+    }
+
+    .section-subtitle {
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 4vw, 50px);
+      color: #0f172a;
+      line-height: 1.16;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 19px;
+      color: #64748b;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.07);
+      transition: 0.25s;
+    }
+
+    .process-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 70px rgba(15, 23, 42, 0.12);
+    }
+
+    .process-number {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #06243d;
+      color: white;
+      font-weight: bold;
+      font-size: 21px;
+      margin-bottom: 16px;
+    }
+
+    .process-card h3 {
+      font-size: 24px;
+      color: #06243d;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      color: #64748b;
+      font-size: 18px;
+    }
+
+    .course-section {
+      background: white;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 70px rgba(15, 23, 42, 0.14);
+    }
+
+    .course-image {
+      height: 170px;
+      background: linear-gradient(135deg, #dbeafe, #ccfbf1);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .course-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .course-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #dbeafe, #ccfbf1);
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      margin-bottom: 16px;
+    }
+
+    .course-card h3 {
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .course-card p {
+      color: #64748b;
+      font-size: 18px;
+      min-height: 92px;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      color: #0f766e;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      margin-top: auto;
+    }
+
+    .dashboard {
+      display: none;
+      background: white;
+      border-radius: 30px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+      padding: 32px;
+      margin-top: 28px;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .dashboard-header h2 {
+      color: #06243d;
+      font-size: 33px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .info-card span {
+      display: block;
+      color: #64748b;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .info-card strong {
+      color: #0f172a;
+      font-size: 18px;
+    }
+
+    .student-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .about-section {
+      background: #f4f7fb;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.07);
+    }
+
+    .about-card.dark {
+      background: #06243d;
+      color: white;
+    }
+
+    .about-card h2 {
+      font-size: 38px;
+      color: #06243d;
+      margin-bottom: 14px;
+    }
+
+    .about-card.dark h2 {
+      color: white;
+    }
+
+    .about-card p {
+      color: #64748b;
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .about-card.dark p {
+      color: #dbeafe;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .about-list li {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 18px;
+    }
+
+    .about-card.dark .about-list li {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #e5edf7;
+    }
+
+    .lab-box {
+      background: #06243d;
+      color: white;
+      border-radius: 32px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 24px 70px rgba(6, 36, 61, 0.22);
+    }
+
+    .lab-box h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .lab-box p {
+      color: #dbeafe;
+      font-size: 19px;
+    }
+
+    .footer {
+      background: #061b2d;
+      color: #cbd5e1;
+      padding: 48px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 28px;
+    }
+
+    .footer h3,
+    .footer h4 {
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .footer h3 {
+      font-size: 28px;
+    }
+
+    .footer h4 {
+      font-size: 22px;
+    }
+
+    .footer p,
+    .footer li {
+      font-size: 17px;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer a {
+      color: #cbd5e1;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      padding-top: 18px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 1150px) {
+      .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .hero-layout,
+      .footer-grid,
+      .lab-box,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid,
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        height: auto;
+        padding: 18px 0;
+        align-items: flex-start;
+      }
+
+      .navbar,
+      .menu,
+      .top-bar-content {
+        flex-direction: column;
+      }
+
+      .menu {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .form-row,
+      .process-grid,
+      .info-grid,
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-card,
+      .dashboard,
+      .lab-box,
+      .about-card {
+        border-radius: 22px;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>Hệ thống đăng ký học lái xe trực tuyến</span>
+      <span>Học viên đăng ký bằng CCCD - Giáo viên duyệt tài khoản</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🚗</div>
+        <div class="logo-text">
+          <h2>Lái Xe An Toàn</h2>
+          <span>Trung tâm đào tạo lái xe</span>
+        </div>
+      </a>
+
+      <ul class="menu">
+        <li><a href="#trang-chu">Trang chủ</a></li>
+        <li><a href="#khoa-hoc">Khóa học</a></li>
+        <li><a href="labs.html">Bài tập Lab</a></li>
+        <li><a href="#dang-nhap" onclick="showForm('teacherLogin')">Giáo viên</a></li>
+        <li><a href="#dang-nhap" id="loginMenuBtn" class="btn-menu" onclick="showForm('studentLogin')">Đăng nhập</a></li>
+        <li><button id="logoutMenuBtn" class="btn-logout" onclick="logoutAll()" style="display: none;">Đăng xuất</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="trang-chu">
+    <div class="container hero-layout">
+      <div>
+        <span class="hero-badge">Cổng đăng ký học lái xe chuyên nghiệp</span>
+
+        <h1>Đăng ký học lái xe nhanh chóng, hiện đại và dễ quản lý</h1>
+
+        <p>
+          Học viên đăng ký tài khoản bằng số căn cước công dân. Giáo viên đăng nhập để duyệt hồ sơ.
+          Sau khi được duyệt, học viên mới có thể đăng nhập vào cổng học viên.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#khoa-hoc" class="btn btn-light">Xem khóa học</a>
+          <a href="#dang-nhap" class="btn btn-primary" onclick="showForm('studentRegister')">Đăng ký ngay</a>
+        </div>
+
+        <div class="hero-note">
+          <h3>Quy trình hoạt động</h3>
+          <ul>
+            <li>✓ Học viên đăng ký tài khoản bằng số CCCD</li>
+            <li>✓ Hồ sơ chuyển sang trang giáo viên</li>
+            <li>✓ Giáo viên xác nhận hoặc từ chối hồ sơ</li>
+            <li>✓ Học viên được duyệt mới đăng nhập được</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="auth-card" id="dang-nhap">
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="studentLoginTab" type="button">Học viên</button>
+          <button class="tab-btn" id="studentRegisterTab" type="button">Đăng ký</button>
+          <button class="tab-btn" id="teacherLoginTab" type="button">Giáo viên</button>
+        </div>
+
+        <form id="studentLoginForm" class="form active">
+          <div class="form-title">
+            <h2>Đăng nhập học viên</h2>
+            <p>Học viên chỉ đăng nhập được sau khi giáo viên duyệt hồ sơ.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="loginCccd">Số căn cước công dân</label>
+            <input type="text" id="loginCccd" placeholder="Nhập 12 số CCCD" maxlength="12" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Đăng nhập học viên</button>
+
+          <p id="studentLoginMessage" class="message"></p>
+        </form>
+
+        <form id="studentRegisterForm" class="form">
+          <div class="form-title">
+            <h2>Đăng ký học viên</h2>
+            <p>Tài khoản đăng nhập sẽ là số CCCD sau khi giáo viên duyệt.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Họ và tên</label>
+              <input type="text" id="fullName" placeholder="Nhập họ và tên" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cccd">Số CCCD</label>
+              <input type="text" id="cccd" placeholder="Nhập 12 số CCCD" maxlength="12" required />
+              <small class="small-note">Số CCCD dùng để đăng nhập.</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" placeholder="Nhập số điện thoại" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Nhập email" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="birthYear">Năm sinh</label>
+              <input type="number" id="birthYear" placeholder="Ví dụ: 2004" min="1950" max="2026" required />
+            </div>
+
+            <div class="form-group">
+              <label for="licenseType">Hạng bằng muốn học</label>
+              <select id="licenseType" required>
+                <option value="">-- Chọn hạng bằng --</option>
+                <option value="A">Hạng A</option>
+                <option value="A1">Hạng A1</option>
+                <option value="BTĐ">Hạng BTĐ - Ô tô số tự động</option>
+                <option value="BSS">Hạng BSS - Ô tô số sàn</option>
+                <option value="C1">Hạng C1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="schedule">Lịch học mong muốn</label>
+              <select id="schedule" required>
+                <option value="">-- Chọn lịch học --</option>
+                <option value="Buổi tối">Buổi tối</option>
+                <option value="Thứ 7 - Chủ nhật">Thứ 7 - Chủ nhật</option>
+                <option value="Linh hoạt">Linh hoạt</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Mật khẩu</label>
+              <input type="password" id="password" placeholder="Tạo mật khẩu" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Địa chỉ</label>
+            <input type="text" id="address" placeholder="Nhập địa chỉ hiện tại" required />
+          </div>
+
+          <div class="form-group">
+            <label for="note">Ghi chú</label>
+            <textarea id="note" placeholder="Nhập ghi chú nếu có"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Gửi đăng ký chờ giáo viên duyệt</button>
+
+          <p id="studentRegisterMessage" class="message"></p>
+        </form>
+
+        <form id="teacherLoginForm" class="form">
+          <div class="form-title">
+            <h2>Đăng nhập giáo viên</h2>
+            <p>Giáo viên đăng nhập đúng mới được chuyển sang trang quản trị.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="teacherUsername">Tài khoản giáo viên</label>
+            <input type="text" id="teacherUsername" placeholder="Nhập tài khoản giáo viên" required />
+          </div>
+
+          <div class="form-group">
+            <label for="teacherPassword">Mật khẩu</label>
+            <input type="password" id="teacherPassword" placeholder="Nhập mật khẩu" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Đăng nhập giáo viên</button>
+
+          <p id="teacherLoginMessage" class="message"></p>
+
+          <small class="small-note">
+            Tài khoản demo: <strong>giaovien</strong> / Mật khẩu: <strong>123456</strong>
+          </small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <article class="about-card dark">
+            <h2>Trung tâm đào tạo lái xe hiện đại</h2>
+            <p>
+              Website mô phỏng hệ thống doanh nghiệp nhỏ: học viên đăng ký, giáo viên duyệt hồ sơ,
+              học viên đăng nhập để theo dõi khóa học và tài liệu.
+            </p>
+            <ul class="about-list">
+              <li>✓ Đăng ký học viên bằng CCCD</li>
+              <li>✓ Giáo viên duyệt hoặc từ chối hồ sơ</li>
+              <li>✓ Học viên được duyệt mới đăng nhập được</li>
+              <li>✓ Có trang riêng cho bài tập Lab</li>
+            </ul>
+          </article>
+
+          <article class="about-card">
+            <h2>Đủ luồng nghiệp vụ cho đồ án mini</h2>
+            <p>
+              Bản này phù hợp để demo front-end: có đăng nhập, đăng ký, phân quyền giáo viên,
+              duyệt hồ sơ, trang học viên và trang danh sách bài Lab.
+            </p>
+            <ul class="about-list">
+              <li>✓ Học viên đăng ký hạng A, A1, BTĐ, BSS, C1</li>
+              <li>✓ Giáo viên đăng nhập để vào admin.html</li>
+              <li>✓ Admin có thể xác nhận hồ sơ học viên</li>
+              <li>✓ Dữ liệu demo lưu bằng localStorage</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-subtitle">Quy trình</p>
+          <h2 class="section-title">Học viên đăng ký, giáo viên xác nhận</h2>
+          <p class="section-desc">
+            Website mô phỏng hệ thống doanh nghiệp nhỏ, có phân quyền học viên và giáo viên rõ ràng.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-number">1</div>
+            <h3>Học viên đăng ký</h3>
+            <p>Học viên nhập thông tin cá nhân, số CCCD, hạng bằng và mật khẩu.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">2</div>
+            <h3>Chờ giáo viên duyệt</h3>
+            <p>Hồ sơ được chuyển sang trang admin với trạng thái chờ xác nhận.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">3</div>
+            <h3>Giáo viên xác nhận</h3>
+            <p>Giáo viên đăng nhập rồi vào trang admin để duyệt hoặc từ chối hồ sơ.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">4</div>
+            <h3>Học viên đăng nhập</h3>
+            <p>Sau khi được duyệt, học viên dùng CCCD và mật khẩu để đăng nhập.</p>
+          </article>
+        </div>
+
+        <div id="studentDashboard" class="dashboard">
+          <div class="dashboard-header">
+            <div>
+              <h2>Thông tin tài khoản học viên</h2>
+              <p>Đây là thông tin đăng nhập hiện tại của học viên.</p>
+            </div>
+
+            <button class="btn btn-dark" onclick="logoutAll()">Đăng xuất</button>
+          </div>
+
+          <div class="info-grid" id="studentInfo"></div>
+
+          <div class="student-actions">
+            <a href="student.html" class="btn btn-primary">Vào cổng học viên</a>
+            <a href="labs.html" class="btn btn-dark">Xem bài tập Lab</a>
+            <a href="#khoa-hoc" class="btn btn-dark">Xem khóa học</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section course-section" id="khoa-hoc">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-subtitle">Khóa học</p>
+          <h2 class="section-title">Các hạng bằng đào tạo</h2>
+          <p class="section-desc">
+            Mỗi khóa học có hình minh họa và nút đăng ký nhanh bên dưới.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-image">
+              <img src="image/tren125cc.png" alt="Hạng A" />
+            </div>
+            <div class="course-content">
+              <div class="course-icon">🏍️</div>
+              <h3>Hạng A</h3>
+              <p>Dành cho người học lái xe mô tô theo quy định hạng A.</p>
+              <div class="price">Liên hệ tư vấn</div>
+              <button class="btn btn-primary btn-full" onclick="registerCourse('A')">Đăng ký ngay</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="image/duoi125.jpg" alt="Hạng A1" />
+            </div>
+            <div class="course-content">
+              <div class="course-icon">🛵</div>
+              <h3>Hạng A1</h3>
+              <p>Dành cho người học xe mô tô hai bánh phổ thông.</p>
+              <div class="price">650.000đ</div>
+              <button class="btn btn-primary btn-full" onclick="registerCourse('A1')">Đăng ký ngay</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="image/anhb.png" alt="Hạng BTĐ" />
+            </div>
+            <div class="course-content">
+              <div class="course-icon">🚘</div>
+              <h3>Hạng BTĐ</h3>
+              <p>Dành cho người học ô tô số tự động, dễ học và phù hợp người mới.</p>
+              <div class="price">12.000.000đ</div>
+              <button class="btn btn-primary btn-full" onclick="registerCourse('BTĐ')">Đăng ký ngay</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="image/b2.jpg" alt="Hạng BSS" />
+            </div>
+            <div class="course-content">
+              <div class="course-icon">🚗</div>
+              <h3>Hạng BSS</h3>
+              <p>Dành cho người học ô tô số sàn, phù hợp nhu cầu lái xe đa dạng.</p>
+              <div class="price">14.000.000đ</div>
+              <button class="btn btn-primary btn-full" onclick="registerCourse('BSS')">Đăng ký ngay</button>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="image/xetai.jpg" alt="Hạng C1" />
+            </div>
+            <div class="course-content">
+              <div class="course-icon">🚚</div>
+              <h3>Hạng C1</h3>
+              <p>Dành cho học viên có nhu cầu học lái xe tải nhỏ theo hạng C1.</p>
+              <div class="price">Liên hệ tư vấn</div>
+              <button class="btn btn-primary btn-full" onclick="registerCourse('C1')">Đăng ký ngay</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="lab-box">
+          <div>
+            <h2>Bài tập Lab trên lớp</h2>
+            <p>
+              Bấm vào đây để mở trang chứa toàn bộ bài tập Lab của bạn, có thể xem hoặc tải file.
+            </p>
+          </div>
+
+          <a href="labs.html" class="btn btn-outline">Mở bài tập Lab</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Lái Xe An Toàn</h3>
+        <p>
+          Đồ án mini xây dựng website đăng ký học lái xe có đăng nhập học viên,
+          đăng ký tài khoản và đăng nhập giáo viên.
+        </p>
+      </div>
+
+      <div>
+        <h4>Chức năng</h4>
+        <ul>
+          <li>Đăng ký học viên bằng CCCD</li>
+          <li>Đăng nhập học viên</li>
+          <li>Đăng nhập giáo viên</li>
+          <li>Giáo viên duyệt hồ sơ</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="#dang-nhap" onclick="showForm('studentLogin')">Đăng nhập học viên</a></li>
+          <li><a href="#dang-nhap" onclick="showForm('teacherLogin')">Đăng nhập giáo viên</a></li>
+          <li><a href="labs.html">Bài tập Lab</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 - Đồ án mini Website đăng ký học lái xe</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "driver_center_registrations";
+    const CURRENT_STUDENT_KEY = "driver_center_current_student";
+    const CURRENT_TEACHER_KEY = "driver_center_current_teacher";
+
+    const studentLoginTab = document.getElementById("studentLoginTab");
+    const studentRegisterTab = document.getElementById("studentRegisterTab");
+    const teacherLoginTab = document.getElementById("teacherLoginTab");
+
+    const studentLoginForm = document.getElementById("studentLoginForm");
+    const studentRegisterForm = document.getElementById("studentRegisterForm");
+    const teacherLoginForm = document.getElementById("teacherLoginForm");
+
+    const studentLoginMessage = document.getElementById("studentLoginMessage");
+    const studentRegisterMessage = document.getElementById("studentRegisterMessage");
+    const teacherLoginMessage = document.getElementById("teacherLoginMessage");
+
+    const studentDashboard = document.getElementById("studentDashboard");
+    const studentInfo = document.getElementById("studentInfo");
+
+    const loginMenuBtn = document.getElementById("loginMenuBtn");
+    const logoutMenuBtn = document.getElementById("logoutMenuBtn");
+
+    let registrations = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function saveRegistrations() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+    }
+
+    function createId() {
+      return "HS" + Date.now();
+    }
+
+    function getCurrentDateTime() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, "0");
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const year = now.getFullYear();
+      const hour = String(now.getHours()).padStart(2, "0");
+      const minute = String(now.getMinutes()).padStart(2, "0");
+
+      return day + "/" + month + "/" + year + " " + hour + ":" + minute;
+    }
+
+    function isValidPhone(phone) {
+      return /^[0-9]{9,11}$/.test(phone);
+    }
+
+    function isValidCccd(cccd) {
+      return /^[0-9]{12}$/.test(cccd);
+    }
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = "message " + type;
+    }
+
+    function clearMessages() {
+      studentLoginMessage.textContent = "";
+      studentRegisterMessage.textContent = "";
+      teacherLoginMessage.textContent = "";
+
+      studentLoginMessage.className = "message";
+      studentRegisterMessage.className = "message";
+      teacherLoginMessage.className = "message";
+    }
+
+    function showForm(type) {
+      studentLoginTab.classList.remove("active");
+      studentRegisterTab.classList.remove("active");
+      teacherLoginTab.classList.remove("active");
+
+      studentLoginForm.classList.remove("active");
+      studentRegisterForm.classList.remove("active");
+      teacherLoginForm.classList.remove("active");
+
+      clearMessages();
+
+      if (type === "studentLogin") {
+        studentLoginTab.classList.add("active");
+        studentLoginForm.classList.add("active");
+      }
+
+      if (type === "studentRegister") {
+        studentRegisterTab.classList.add("active");
+        studentRegisterForm.classList.add("active");
+      }
+
+      if (type === "teacherLogin") {
+        teacherLoginTab.classList.add("active");
+        teacherLoginForm.classList.add("active");
+      }
+    }
+
+    function getStatusText(status) {
+      if (status === "approved") {
+        return "Đã được giáo viên xác nhận";
+      }
+
+      if (status === "rejected") {
+        return "Giáo viên đã từ chối";
+      }
+
+      return "Chờ giáo viên xác nhận";
+    }
+
+    function getStatusClass(status) {
+      if (status === "approved") {
+        return "status status-approved";
+      }
+
+      if (status === "rejected") {
+        return "status status-rejected";
+      }
+
+      return "status status-pending";
+    }
+
+    function findStudentByCccd(cccd) {
+      registrations = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      return registrations.find(function(item) {
+        return item.cccd === cccd;
+      });
+    }
+
+    function renderStudentDashboard(student) {
+      if (!student) {
+        studentDashboard.classList.remove("active");
+        studentInfo.innerHTML = "";
+        return;
+      }
+
+      studentDashboard.classList.add("active");
+
+      studentInfo.innerHTML = `
+        <div class="info-card">
+          <span>Mã hồ sơ</span>
+          <strong>${escapeHTML(student.id)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Họ và tên</span>
+          <strong>${escapeHTML(student.fullName)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Số CCCD</span>
+          <strong>${escapeHTML(student.cccd)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Số điện thoại</span>
+          <strong>${escapeHTML(student.phone)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Email</span>
+          <strong>${escapeHTML(student.email)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Hạng bằng</span>
+          <strong>${escapeHTML(student.licenseType)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Lịch học</span>
+          <strong>${escapeHTML(student.schedule)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Ngày gửi</span>
+          <strong>${escapeHTML(student.createdAt)}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Trạng thái</span>
+          <strong>
+            <span class="${getStatusClass(student.status)}">
+              ${getStatusText(student.status)}
+            </span>
+          </strong>
+        </div>
+      `;
+    }
+
+    function registerCourse(courseName) {
+      showForm("studentRegister");
+
+      const licenseType = document.getElementById("licenseType");
+      licenseType.value = courseName;
+
+      document.getElementById("dang-nhap").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function updateAuthMenu() {
+      const currentStudent = JSON.parse(localStorage.getItem(CURRENT_STUDENT_KEY));
+      const currentTeacher = JSON.parse(localStorage.getItem(CURRENT_TEACHER_KEY));
+
+      if (currentStudent || currentTeacher) {
+        loginMenuBtn.style.display = "none";
+        logoutMenuBtn.style.display = "inline-flex";
+      } else {
+        loginMenuBtn.style.display = "inline-flex";
+        logoutMenuBtn.style.display = "none";
+      }
+    }
+
+    function logoutAll() {
+      const confirmLogout = confirm("Bạn có chắc muốn đăng xuất không?");
+
+      if (!confirmLogout) {
+        return;
+      }
+
+      localStorage.removeItem(CURRENT_STUDENT_KEY);
+      localStorage.removeItem(CURRENT_TEACHER_KEY);
+
+      renderStudentDashboard(null);
+      showForm("studentLogin");
+      updateAuthMenu();
+
+      alert("Bạn đã đăng xuất khỏi hệ thống.");
+    }
+
+    studentLoginTab.addEventListener("click", function() {
+      showForm("studentLogin");
+    });
+
+    studentRegisterTab.addEventListener("click", function() {
+      showForm("studentRegister");
+    });
+
+    teacherLoginTab.addEventListener("click", function() {
+      showForm("teacherLogin");
+    });
+
+    studentRegisterForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      registrations = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const cccd = document.getElementById("cccd").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const birthYear = document.getElementById("birthYear").value.trim();
+      const licenseType = document.getElementById("licenseType").value;
+      const schedule = document.getElementById("schedule").value;
+      const password = document.getElementById("password").value;
+      const address = document.getElementById("address").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      if (fullName.length < 2) {
+        showMessage(studentRegisterMessage, "Họ tên phải có ít nhất 2 ký tự.", "error");
+        return;
+      }
+
+      if (!isValidCccd(cccd)) {
+        showMessage(studentRegisterMessage, "Số CCCD phải gồm đúng 12 chữ số.", "error");
+        return;
+      }
+
+      if (!isValidPhone(phone)) {
+        showMessage(studentRegisterMessage, "Số điện thoại phải gồm 9 đến 11 chữ số.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage(studentRegisterMessage, "Mật khẩu phải có ít nhất 6 ký tự.", "error");
+        return;
+      }
+
+      const existedStudent = registrations.find(function(item) {
+        return item.cccd === cccd;
+      });
+
+      if (existedStudent) {
+        showMessage(studentRegisterMessage, "Số CCCD này đã đăng ký. Vui lòng đăng nhập hoặc chờ giáo viên duyệt.", "warning");
+        return;
+      }
+
+      const newRegistration = {
+        id: createId(),
+        fullName: fullName,
+        cccd: cccd,
+        phone: phone,
+        email: email,
+        birthYear: birthYear,
+        address: address,
+        licenseType: licenseType,
+        schedule: schedule,
+        password: password,
+        note: note,
+        status: "pending",
+        teacherNote: "",
+        createdAt: getCurrentDateTime()
+      };
+
+      registrations.unshift(newRegistration);
+      saveRegistrations();
+
+      studentRegisterForm.reset();
+
+      showMessage(
+        studentRegisterMessage,
+        "Đăng ký thành công! Hồ sơ đã gửi sang giáo viên. Vui lòng chờ duyệt.",
+        "success"
+      );
+
+      setTimeout(function() {
+        showForm("studentLogin");
+        showMessage(
+          studentLoginMessage,
+          "Hồ sơ đã gửi. Khi giáo viên duyệt, bạn đăng nhập bằng CCCD và mật khẩu.",
+          "warning"
+        );
+      }, 1600);
+    });
+
+    studentLoginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const cccd = document.getElementById("loginCccd").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!isValidCccd(cccd)) {
+        showMessage(studentLoginMessage, "Số CCCD phải gồm đúng 12 chữ số.", "error");
+        return;
+      }
+
+      registrations = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      const student = registrations.find(function(item) {
+        return item.cccd === cccd && item.password === password;
+      });
+
+      if (!student) {
+        showMessage(studentLoginMessage, "Sai số CCCD hoặc mật khẩu.", "error");
+        return;
+      }
+
+      if (student.status === "pending") {
+        showMessage(studentLoginMessage, "Tài khoản đang chờ giáo viên xác nhận. Bạn chưa thể vào cổng học viên.", "warning");
+        renderStudentDashboard(student);
+        return;
+      }
+
+      if (student.status === "rejected") {
+        showMessage(studentLoginMessage, "Tài khoản đã bị giáo viên từ chối. Vui lòng liên hệ trung tâm.", "error");
+        renderStudentDashboard(student);
+        return;
+      }
+
+      localStorage.setItem(CURRENT_STUDENT_KEY, JSON.stringify(student));
+      updateAuthMenu();
+
+      showMessage(studentLoginMessage, "Đăng nhập học viên thành công! Đang chuyển sang cổng học viên...", "success");
+      studentLoginForm.reset();
+      renderStudentDashboard(student);
+
+      setTimeout(function() {
+        window.location.href = "student.html";
+      }, 900);
+    });
+
+    teacherLoginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("teacherUsername").value.trim();
+      const password = document.getElementById("teacherPassword").value;
+
+      if (username === "giaovien" && password === "123456") {
+        localStorage.setItem(CURRENT_TEACHER_KEY, JSON.stringify({
+          username: username,
+          role: "teacher",
+          loginAt: getCurrentDateTime()
+        }));
+
+        updateAuthMenu();
+        showMessage(teacherLoginMessage, "Đăng nhập giáo viên thành công! Đang chuyển sang trang admin...", "success");
+
+        setTimeout(function() {
+          window.location.href = "admin.html";
+        }, 900);
+      } else {
+        showMessage(teacherLoginMessage, "Sai tài khoản hoặc mật khẩu giáo viên.", "error");
+      }
+    });
+
+    function loadCurrentStudent() {
+      const currentStudent = JSON.parse(localStorage.getItem(CURRENT_STUDENT_KEY));
+
+      if (!currentStudent) {
+        return;
+      }
+
+      const newestStudentData = findStudentByCccd(currentStudent.cccd);
+
+      if (newestStudentData && newestStudentData.status === "approved") {
+        renderStudentDashboard(newestStudentData);
+      } else {
+        localStorage.removeItem(CURRENT_STUDENT_KEY);
+      }
+    }
+
+    loadCurrentStudent();
+    updateAuthMenu();
+  </script>
+</body>
+</html>
